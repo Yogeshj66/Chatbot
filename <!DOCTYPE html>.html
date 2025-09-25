@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mental Health Chatbot</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #2563eb, #9333ea);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hidden { display: none; }
+    .container {
+      background: white;
+      max-width: 400px;
+      width: 100%;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+      text-align: center;
+      margin: 20px;
+    }
+    h1, h2 {
+      color: #2563eb;
+      margin-bottom: 20px;
+    }
+    input {
+      padding: 12px;
+      width: 100%;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-size: 15px;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: bold;
+      background: #2563eb;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #1d4ed8;
+    }
+    a {
+      color: #9333ea;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    .dashboard, .featurePage {
+      background: #f0f4ff;
+      max-width: 800px;
+      width: 100%;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+      margin: 20px;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 15px;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+      text-align: center;
+      font-size: 18px;
+    }
+    .emoji {
+      font-size: 45px;
+      margin-bottom: 8px;
+    }
+    .chatbox {
+      height: 300px;
+      overflow-y: auto;
+      background: #fff;
+      padding: 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      border: 1px solid #ccc;
+    }
+    .msg {
+      margin: 5px 0;
+      padding: 10px 14px;
+      border-radius: 15px;
+      display: inline-block;
+      max-width: 70%;
+    }
+    .user { background: #2563eb; color: white; float: right; clear: both; }
+    .bot { background: #e5e7eb; float: left; clear: both; }
+  </style>
+</head>
+<body>
+
+  <!-- Login Page -->
+  <div id="loginPage" class="container">
+    <h1>Welcome to <br>Mental Health Chatbot</h1>
+    <input type="text" id="username" placeholder="Enter Username">
+    <input type="password" id="password" placeholder="Enter Password">
+    <button onclick="login()">Login</button>
+    <p>New user? <a href="#" onclick="showPage('registerPage')">Create Account</a></p>
+  </div>
+
+  <!-- Register Page -->
+  <div id="registerPage" class="container hidden">
+    <h1>Create New Account</h1>
+    <input type="text" id="newUser" placeholder="Choose Username">
+    <input type="password" id="newPass" placeholder="Choose Password">
+    <button onclick="register()">Register</button>
+    <p>Already have an account? <a href="#" onclick="showPage('loginPage')">Login</a></p>
+  </div>
+
+  <!-- Dashboard -->
+  <div id="dashboardPage" class="dashboard hidden">
+    <div class="topbar">
+      <h2>🌟 Mental Health Dashboard</h2>
+      <button onclick="logout()">Logout</button>
+    </div>
+    <div class="grid">
+      <div class="card"><span class="emoji">🤖</span><button onclick="showPage('chatbotPage')">Chatbot</button></div>
+      <div class="card"><span class="emoji">🎶</span><button onclick="showPage('musicPage')">Relaxing Music</button></div>
+      <div class="card"><span class="emoji">👩‍⚕</span><button onclick="showPage('counselorPage')">Counselor</button></div>
+      <div class="card"><span class="emoji">🎮</span><button onclick="showPage('gamesPage')">Games</button></div>
+      <div class="card"><span class="emoji">📘</span><button onclick="showPage('academicPage')">Academic Dev</button></div>
+      <div class="card"><span class="emoji">🧘</span><button onclick="showPage('schedulePage')">Mind Exercise</button></div>
+    </div>
+  </div>
+
+  <!-- Chatbot -->
+  <div id="chatbotPage" class="featurePage hidden">
+    <div class="topbar">
+      <h2>🤖 Mental Health Chatbot</h2>
+      <button onclick="logout()">Logout</button>
+    </div>
+    <div id="chatbox" class="chatbox">
+      <div class="msg bot">Hello 👋, how are you feeling today?</div>
+    </div>
+    <input id="chatInput" placeholder="Type a message..." />
+    <button onclick="sendMessage()">Send</button>
+    <button onclick="goBack()">⬅ Back</button>
+  </div>
+
+  <!-- Music -->
+  <div id="musicPage" class="featurePage hidden">
+    <div class="topbar">
+      <h2>🎶 Mind Relaxing Music</h2>
+      <button onclick="logout()">Logout</button>
+    </div>
+    <div class="center">
+      <audio controls>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+      </audio>
+    </div>
+    <br>
+    <button onclick="goBack()">⬅ Back</button>
+  </div>
+
+  <!-- Counselor -->
+  <div id="counselorPage" class="featurePage hidden">
+    <div class="topbar">
+      <h2>👩‍⚕ Counselor</h2>
+      <button onclick="logout()">Logout</button>
+    </div>
+    <form>
+      <input type="text" placeholder="Your Name (optional)">
+      <input type="date">
+      <input type="time">
+      <button type="button">Book Now</button>
+    </form>
+    <button onclick="goBack()">⬅ Back</button>
+  </div>
+
+  <!-- Games -->
+  <div id="gamesPage" class="featurePage hidden">
+    <div class="topbar">
+      <h2>🎮 Stress Buster Games</h2>
+      <button onclick="logout()">Logout</button>
+    </div>
+    <p class="center">Coming Soon: Fun mini-games to reduce stress.</p>
+    <button onclick="goBack()">⬅ Back</button>
+  </div>
+
+  <!-- Academic Development -->
+  <div id="academicPage" class="featurePage hidden">
+    <div class="topbar">
+      <h2>📘 Academic Development</h2>
+      <button onclick="logout()">Logout</button>
+    </div>
+    <div class="card">📖 Time Management Tips</div>
+    <div class="card">🧠 Study Techniques</div>
+    <div class="card">💡 Productivity Hacks</div>
+    <button onclick="goBack()">⬅ Back</button>
+  </div>
+
+  <!-- Mind Exercise Schedule -->
+  <div id="schedulePage" class="featurePage hidden">
+    <div class="topbar">
+      <h2>🧘 Mind Exercise Schedule</h2>
+      <button onclick="logout()">Logout</button>
+    </div>
+    <div class="card">🌅 Morning: 10 min Deep Breathing</div>
+    <div class="card">☀ Afternoon: 5 min Mindfulness Walk</div>
+    <div class="card">🌙 Evening: 15 min Meditation</div>
+    <div class="card">🛏 Night: Gratitude Journaling</div>
+    <button onclick="goBack()">⬅ Back</button>
+  </div>
+
+  <script>
+    let users = { "test": "1234" }; // default user: test/1234
+
+    function login() {
+      let user = document.getElementById("username").value;
+      let pass = document.getElementById("password").value;
+      if (users[user] && users[user] === pass) {
+        showPage("dashboardPage");
+      } else {
+        alert("Invalid login! Try again or Register.");
+      }
+    }
+
+    function register() {
+      let newUser = document.getElementById("newUser").value;
+      let newPass = document.getElementById("newPass").value;
+      if (newUser && newPass) {
+        users[newUser] = newPass;
+        alert("Account created! Please login.");
+        showPage("loginPage");
+      } else {
+        alert("Please enter username and password.");
+      }
+    }
+
+    function showPage(pageId) {
+      document.querySelectorAll(".container, .dashboard, .featurePage").forEach(el => el.classList.add("hidden"));
+      document.getElementById(pageId).classList.remove("hidden");
+    }
+
+    function goBack() {
+      showPage("dashboardPage");
+    }
+
+    function logout() {
+      showPage("loginPage");
+    }
+
+    // Chatbot
+    function sendMessage() {
+      const input = document.getElementById("chatInput");
+      const chatbox = document.getElementById("chatbox");
+      if (input.value.trim() === "") return;
+      
+      const userMsg = document.createElement("div");
+      userMsg.className = "msg user";
+      userMsg.innerText = input.value;
+      chatbox.appendChild(userMsg);
+
+      const botMsg = document.createElement("div");
+      botMsg.className = "msg bot";
+      botMsg.innerText = "Thanks for sharing 💙 Stay strong!";
+      chatbox.appendChild(botMsg);
+
+      chatbox.scrollTop = chatbox.scrollHeight;
+      input.value = "";
+    }
+  </script>
+</body>
+</html>
